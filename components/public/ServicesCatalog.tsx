@@ -17,7 +17,6 @@ import { Input } from "@/components/ui/input";
 import { Badge } from "@/components/ui/badge";
 import { buttonVariants } from "@/components/ui/button";
 import { motion, AnimatePresence } from "framer-motion";
-import { CivicSlaClockPulse } from "@/components/public/CivicLottieVisual";
 import { FadeIn, HoverLiftCard } from "@/components/public/MotionWrappers";
 
 interface ServicesCatalogProps {
@@ -31,7 +30,7 @@ const departmentFleets = [
     name: "Roads & Infrastructure",
     subtitle: "Pavement Paving & Structural Integrity",
     image:
-      "https://i.ibb.co.com/yBmHRWYv/eugene-chystiakov-y-OEBs-OJwk-I4-unsplash.jpg",
+      "https://imgs.search.brave.com/qX0jv0x5xZTHNmw_t4En34fk1_BnzR5Xi_q11sR8ASo/rs:fit:860:0:0:0/g:ce/aHR0cHM6Ly93d3cu/cHJvY29yZS5jb20v/bGlicmFyeS93cC1j/b250ZW50L3VwbG9h/ZHMvMjAyNC8wMS9S/b2FkX1dvcmtfQ29u/c3RydWN0aW9uLTc2/OHgzODQucG5n",
     fleet:
       "Cold-mix asphalt patch trucks, steamrollers, digital asphalt density scanners",
     crews: "6 Active Response Squads",
@@ -118,10 +117,6 @@ export function ServicesCatalog({
               Department Operations & Equipment Fleet
             </h2>
           </div>
-          <p className="text-xs text-muted-foreground sm:text-right max-w-xs">
-            Equipped with modern machinery and GPS-tracked technician teams
-            ready for rapid dispatch.
-          </p>
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
@@ -171,221 +166,14 @@ export function ServicesCatalog({
                     </div>
                   </div>
                 </div>
-
-                <div className="p-4 pt-0">
-                  <button
-                    type="button"
-                    onClick={() => {
-                      const matched = departments.find((d) =>
-                        d.name
-                          .toLowerCase()
-                          .includes(dept.name.split(" ")[0].toLowerCase()),
-                      );
-                      if (matched) setSelectedDept(matched.id);
-                    }}
-                    className="w-full text-xs font-semibold py-2 rounded-xl bg-muted/60 hover:bg-primary hover:text-primary-foreground text-foreground transition-colors cursor-pointer text-center block"
-                  >
-                    Filter Categories &rarr;
-                  </button>
-                </div>
               </div>
             </HoverLiftCard>
           ))}
         </div>
       </div>
 
-      {/* 2. Interactive SLA & Turnaround Estimator Widget */}
-      <FadeIn delay={0.1}>
-        <div className="rounded-3xl border bg-gradient-to-br from-card via-card/90 to-primary/5 p-6 md:p-8 space-y-6 shadow-md">
-          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b pb-4">
-            <div className="flex items-center gap-4">
-              <CivicSlaClockPulse className="w-12 h-12 shrink-0" />
-              <div>
-                <span className="text-xs font-mono font-semibold uppercase text-primary tracking-wider">
-                  Live SLA Estimator
-                </span>
-                <h3 className="text-xl font-bold text-foreground tracking-tight">
-                  Instant Turnaround & Priority Calculator
-                </h3>
-              </div>
-            </div>
-
-            {/* Priority Toggle */}
-            <div className="flex items-center gap-3 bg-muted/60 p-2 rounded-2xl self-start sm:self-auto border">
-              <span className="text-xs font-semibold text-muted-foreground">
-                Standard
-              </span>
-              <button
-                type="button"
-                onClick={() => setCalcPriority(!calcPriority)}
-                className={`relative inline-flex h-6 w-11 shrink-0 cursor-pointer rounded-full border-2 border-transparent transition-colors duration-200 ease-in-out ${
-                  calcPriority ? "bg-emerald-600" : "bg-muted-foreground/30"
-                }`}
-              >
-                <span
-                  className={`pointer-events-none inline-block h-5 w-5 transform rounded-full bg-white shadow-lg ring-0 transition duration-200 ease-in-out ${
-                    calcPriority ? "translate-x-5" : "translate-x-0"
-                  }`}
-                />
-              </button>
-              <span
-                className={`text-xs font-semibold ${calcPriority ? "text-emerald-600 dark:text-emerald-400 font-bold" : "text-muted-foreground"}`}
-              >
-                Fast-Track Priority
-              </span>
-            </div>
-          </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-            <div className="p-4 rounded-2xl bg-muted/30 border space-y-2">
-              <span className="text-[10px] uppercase font-bold text-muted-foreground tracking-wider block">
-                Select Department Type
-              </span>
-              <div className="grid grid-cols-2 gap-1.5">
-                {["Roads", "Waste", "Drainage", "Safety"].map((d) => (
-                  <button
-                    key={d}
-                    type="button"
-                    onClick={() => setCalcDept(d)}
-                    className={`py-1.5 px-2.5 rounded-lg text-xs font-semibold cursor-pointer transition-colors ${
-                      calcDept === d
-                        ? "bg-primary text-primary-foreground shadow-xs"
-                        : "bg-muted text-muted-foreground hover:text-foreground"
-                    }`}
-                  >
-                    {d}
-                  </button>
-                ))}
-              </div>
-            </div>
-
-            <div className="p-4 rounded-2xl bg-muted/30 border space-y-1">
-              <span className="text-[10px] uppercase font-bold text-muted-foreground tracking-wider block">
-                Target Resolution SLA Window
-              </span>
-              <span className="text-3xl font-extrabold font-mono text-emerald-600 dark:text-emerald-400 block">
-                {calcDept === "Waste"
-                  ? calcPriority
-                    ? "4 Hours"
-                    : "24 Hours"
-                  : calcDept === "Drainage"
-                    ? calcPriority
-                      ? "6 Hours"
-                      : "24 Hours"
-                    : calcDept === "Roads"
-                      ? calcPriority
-                        ? "12 Hours"
-                        : "48 Hours"
-                      : calcPriority
-                        ? "8 Hours"
-                        : "36 Hours"}
-              </span>
-              <p className="text-[11px] text-muted-foreground">
-                {calcPriority
-                  ? "⚡ Expedited crew assigned with high-priority dispatch"
-                  : "Standard verified queue with supervisor escalation on breach"}
-              </p>
-            </div>
-
-            <div className="p-4 rounded-2xl bg-muted/30 border space-y-1">
-              <span className="text-[10px] uppercase font-bold text-muted-foreground tracking-wider block">
-                Supervisor Escalation Threshold
-              </span>
-              <span className="text-xl font-bold text-foreground block">
-                {calcPriority ? "+2h Post Deadline" : "+4h Post Deadline"}
-              </span>
-              <p className="text-[11px] text-muted-foreground">
-                Automatic departmental notification sent directly to city
-                ombudsman if SLA breached.
-              </p>
-            </div>
-          </div>
-        </div>
-      </FadeIn>
-
       {/* 3. Search and Quick Department Filters */}
       <div className="space-y-6">
-        <motion.div
-          initial={{ opacity: 0, y: 15 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.4 }}
-          className="flex flex-col md:flex-row items-stretch md:items-center justify-between gap-4 p-4 rounded-2xl border bg-card/70 backdrop-blur-md shadow-xs"
-        >
-          <div className="relative flex-1 max-w-md">
-            <svg
-              className="absolute left-3.5 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth="2"
-            >
-              <circle cx="11" cy="11" r="8" />
-              <path d="m21 21-4.3-4.3" />
-            </svg>
-            <Input
-              type="search"
-              placeholder="Search categories (e.g. Pothole, Road, Sanitation)..."
-              value={searchQuery}
-              onChange={(e) => setSearchQuery(e.target.value)}
-              className="pl-10 h-10 rounded-xl"
-            />
-          </div>
-
-          {/* Department Quick Filter Buttons */}
-          <div className="flex items-center gap-1.5 overflow-x-auto pb-1 md:pb-0 scrollbar-none">
-            <button
-              type="button"
-              onClick={() => setSelectedDept("ALL")}
-              className={`relative px-3.5 py-2 rounded-xl text-xs font-medium transition-colors cursor-pointer whitespace-nowrap ${
-                selectedDept === "ALL"
-                  ? "text-primary-foreground font-semibold"
-                  : "text-muted-foreground hover:text-foreground hover:bg-muted/60"
-              }`}
-            >
-              {selectedDept === "ALL" && (
-                <motion.span
-                  layoutId="activeDeptPill"
-                  className="absolute inset-0 bg-primary rounded-xl shadow-xs -z-10"
-                  transition={{ type: "spring", stiffness: 380, damping: 30 }}
-                />
-              )}
-              All Departments ({categories.length})
-            </button>
-
-            {departments.map((dept) => {
-              const count = categories.filter(
-                (c) => c.departmentId === dept.id,
-              ).length;
-              const isSelected = selectedDept === dept.id;
-              return (
-                <button
-                  key={dept.id}
-                  type="button"
-                  onClick={() => setSelectedDept(dept.id)}
-                  className={`relative px-3.5 py-2 rounded-xl text-xs font-medium transition-colors cursor-pointer whitespace-nowrap ${
-                    isSelected
-                      ? "text-primary-foreground font-semibold"
-                      : "text-muted-foreground hover:text-foreground hover:bg-muted/60"
-                  }`}
-                >
-                  {isSelected && (
-                    <motion.span
-                      layoutId="activeDeptPill"
-                      className="absolute inset-0 bg-primary rounded-xl shadow-xs -z-10"
-                      transition={{
-                        type: "spring",
-                        stiffness: 380,
-                        damping: 30,
-                      }}
-                    />
-                  )}
-                  {dept.name} ({count})
-                </button>
-              );
-            })}
-          </div>
-        </motion.div>
-
         {/* Categories Grid */}
         {filteredCategories.length === 0 ? (
           <motion.div
@@ -521,7 +309,7 @@ export function ServicesCatalog({
       </div>
 
       {/* 4. Municipal Citizen Guarantee Strip */}
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 pt-4 border-t">
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 pt-4 border-t">
         <div className="p-4 rounded-2xl bg-card border space-y-1.5">
           <span className="text-base">📸</span>
           <h4 className="font-bold text-sm text-foreground">
@@ -529,15 +317,6 @@ export function ServicesCatalog({
           </h4>
           <p className="text-xs text-muted-foreground">
             Closeout photos required before any ticket can be marked resolved.
-          </p>
-        </div>
-        <div className="p-4 rounded-2xl bg-card border space-y-1.5">
-          <span className="text-base">⏱️</span>
-          <h4 className="font-bold text-sm text-foreground">
-            Guaranteed SLA Clocks
-          </h4>
-          <p className="text-xs text-muted-foreground">
-            Countdown timers run transparently for public inspection.
           </p>
         </div>
         <div className="p-4 rounded-2xl bg-card border space-y-1.5">

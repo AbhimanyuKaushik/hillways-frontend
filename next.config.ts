@@ -33,6 +33,10 @@ const nextConfig: NextConfig = {
         protocol: "https",
         hostname: "ibb.co",
       },
+      {
+        protocol: "https",
+        hostname: "imgs.search.brave.com",
+      }
     ],
   },
 };

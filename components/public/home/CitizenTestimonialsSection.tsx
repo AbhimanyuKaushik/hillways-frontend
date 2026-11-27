@@ -7,27 +7,21 @@ import {
 
 const testimonials = [
   {
-    name: "Marcus Thorne",
-    role: "Ward 4 Resident",
-    neighborhood: "Central Avenue",
+    name: "Rahul Kumar",
     issue: "Deep Roadway Pothole",
     quote:
-      "Reported a deep pothole that had broken two car suspensions on our street. CityFix dispatched a repair crew in under 24 hours with before/after photo confirmation.",
+      "Reported a deep pothole that had broken two car suspensions on our street. HillWays dispatched a repair crew in under 24 hours with before/after photo confirmation.",
     time: "Resolved in 28h",
   },
   {
-    name: "Dr. Fatima Khan",
-    role: "Community Health Director",
-    neighborhood: "West Riverfront",
+    name: "Priya Sharma",
     issue: "Overflowing Stormwater Sump",
     quote:
-      "Our intersection was prone to severe monsoon waterlogging. With CityFix, we tracked the drainage suction truck on the GPS map. Truly transparent municipal work.",
+      "Our intersection was prone to severe monsoon waterlogging. With HillWays, we tracked the drainage suction truck on the GPS map. Truly transparent municipal work.",
     time: "Resolved in 4h",
   },
   {
-    name: "David Chen",
-    role: "Merchant Guild President",
-    neighborhood: "Downtown Market",
+    name: "Ananya Singh",
     issue: "Commercial Dumpster Clearance",
     quote:
       "The Stripe priority processing option was a lifesaver before our annual street festival. The issue was expedited and cleaned within 4 hours. Extraordinary service.",
@@ -78,9 +72,6 @@ export function CitizenTestimonialsSection() {
                     <div>
                       <span className="font-bold text-xs text-foreground block">
                         {t.name}
-                      </span>
-                      <span className="text-[10px] text-muted-foreground">
-                        {t.role} &bull; {t.neighborhood}
                       </span>
                     </div>
                   </div>

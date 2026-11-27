@@ -1,3 +1,4 @@
+
 @import "tailwindcss";
 @import "tw-animate-css";
 @import "shadcn/tailwind.css";
@@ -10,41 +11,77 @@
   font-style: normal;
 }
 
+/* =========================================
+   HillWays THEME CONFIGURATION
+   ========================================= */
+
 @theme inline {
+  /* Main Theme Colors */
   --color-background: var(--background);
   --color-foreground: var(--foreground);
+
+  /* HillWays Brand Colors */
+  --color-deep-teal: var(--deep-teal);
+  --color-safety-teal: var(--safety-teal);
+  --color-alert-orange: var(--alert-orange);
+  --color-off-white: var(--off-white);
+
+  /* Typography */
   --font-sans: var(--font-sans);
   --font-mono: var(--font-geist-mono);
   --font-heading: var(--font-sans);
-  --color-sidebar-ring: var(--sidebar-ring);
-  --color-sidebar-border: var(--sidebar-border);
-  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
-  --color-sidebar-accent: var(--sidebar-accent);
-  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
-  --color-sidebar-primary: var(--sidebar-primary);
-  --color-sidebar-foreground: var(--sidebar-foreground);
-  --color-sidebar: var(--sidebar);
-  --color-chart-5: var(--chart-5);
-  --color-chart-4: var(--chart-4);
-  --color-chart-3: var(--chart-3);
-  --color-chart-2: var(--chart-2);
-  --color-chart-1: var(--chart-1);
-  --color-ring: var(--ring);
-  --color-input: var(--input);
-  --color-border: var(--border);
-  --color-destructive: var(--destructive);
-  --color-accent-foreground: var(--accent-foreground);
-  --color-accent: var(--accent);
-  --color-muted-foreground: var(--muted-foreground);
-  --color-muted: var(--muted);
-  --color-secondary-foreground: var(--secondary-foreground);
-  --color-secondary: var(--secondary);
-  --color-primary-foreground: var(--primary-foreground);
-  --color-primary: var(--primary);
-  --color-popover-foreground: var(--popover-foreground);
-  --color-popover: var(--popover);
-  --color-card-foreground: var(--card-foreground);
+
+  /* Cards */
   --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+
+  /* Popovers */
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+
+  /* Primary */
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+
+  /* Secondary */
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+
+  /* Muted */
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+
+  /* Accent */
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+
+  /* Feedback Colors */
+  --color-destructive: var(--destructive);
+  --color-warning: var(--warning);
+
+  /* Borders and Inputs */
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+
+  /* Charts */
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+
+  /* Sidebar */
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+
+  /* Border Radius */
   --radius-sm: calc(var(--radius) * 0.6);
   --radius-md: calc(var(--radius) * 0.8);
   --radius-lg: var(--radius);
@@ -52,6 +89,8 @@
   --radius-2xl: calc(var(--radius) * 1.8);
   --radius-3xl: calc(var(--radius) * 2.2);
   --radius-4xl: calc(var(--radius) * 2.6);
+
+  /* Request Status Colors */
   --color-status-submitted: var(--status-submitted);
   --color-status-assigned: var(--status-assigned);
   --color-status-inprogress: var(--status-inprogress);
@@ -60,98 +99,177 @@
   --color-status-breached: var(--status-breached);
 }
 
+/* =========================================
+   LIGHT THEME
+   ========================================= */
+
 :root {
-  --background: oklch(1 0 0);
-  --foreground: oklch(0.145 0 0);
-  --card: oklch(1 0 0);
-  --card-foreground: oklch(0.145 0 0);
-  --popover: oklch(1 0 0);
-  --popover-foreground: oklch(0.145 0 0);
-  --primary: oklch(0.48 0.13 255);
-  --primary-foreground: oklch(0.98 0 0);
-  --secondary: oklch(0.97 0 0);
-  --secondary-foreground: oklch(0.205 0 0);
-  --muted: oklch(0.97 0 0);
-  --muted-foreground: oklch(0.556 0 0);
-  --accent: oklch(0.65 0.15 180);
-  --accent-foreground: oklch(0.98 0 0);
-  --destructive: oklch(0.577 0.245 27.325);
-  --border: oklch(0.922 0 0);
-  --input: oklch(0.922 0 0);
-  --ring: oklch(0.708 0 0);
-  --chart-1: oklch(0.87 0 0);
-  --chart-2: oklch(0.556 0 0);
-  --chart-3: oklch(0.439 0 0);
-  --chart-4: oklch(0.371 0 0);
-  --chart-5: oklch(0.269 0 0);
+  /* HillWays Brand Palette */
+  --deep-teal: #173B46;
+  --safety-teal: #287C78;
+  --alert-orange: #F2A541;
+  --off-white: #F4F5F1;
+
+  /* Main Background */
+  --background: #F4F5F1;
+  --foreground: #173B46;
+
+  /* Cards */
+  --card: #FFFFFF;
+  --card-foreground: #173B46;
+
+  /* Popovers */
+  --popover: #FFFFFF;
+  --popover-foreground: #173B46;
+
+  /* Primary - Deep Teal */
+  --primary: #173B46;
+  --primary-foreground: #FFFFFF;
+
+  /* Secondary - Safety Teal */
+  --secondary: #287C78;
+  --secondary-foreground: #FFFFFF;
+
+  /* Muted */
+  --muted: #E9EDE9;
+  --muted-foreground: #647477;
+
+  /* Accent - Safety Teal */
+  --accent: #287C78;
+  --accent-foreground: #FFFFFF;
+
+  /* Warning - Alert Orange */
+  --warning: #F2A541;
+
+  /* Destructive - Red */
+  --destructive: #DC4545;
+
+  /* Borders and Inputs */
+  --border: #D9DEDA;
+  --input: #D9DEDA;
+  --ring: #287C78;
+
+  /* Charts */
+  --chart-1: #173B46;
+  --chart-2: #287C78;
+  --chart-3: #F2A541;
+  --chart-4: #647477;
+  --chart-5: #A8B8B2;
+
+  /* Border Radius */
   --radius: 0.625rem;
-  --sidebar: oklch(0.985 0 0);
-  --sidebar-foreground: oklch(0.145 0 0);
-  --sidebar-primary: oklch(0.205 0 0);
-  --sidebar-primary-foreground: oklch(0.985 0 0);
-  --sidebar-accent: oklch(0.97 0 0);
-  --sidebar-accent-foreground: oklch(0.205 0 0);
-  --sidebar-border: oklch(0.922 0 0);
-  --sidebar-ring: oklch(0.708 0 0);
-  --status-submitted: oklch(0.6 0 0);
-  --status-assigned: oklch(0.5 0.15 280);
-  --status-inprogress: oklch(0.75 0.15 70);
-  --status-resolved: oklch(0.6 0.15 140);
-  --status-closed: oklch(0.4 0 0);
-  --status-breached: oklch(0.5 0.2 25);
+
+  /* Sidebar - Deep Teal */
+  --sidebar: #173B46;
+  --sidebar-foreground: #FFFFFF;
+  --sidebar-primary: #287C78;
+  --sidebar-primary-foreground: #FFFFFF;
+  --sidebar-accent: #287C78;
+  --sidebar-accent-foreground: #FFFFFF;
+  --sidebar-border: #31535B;
+  --sidebar-ring: #F2A541;
+
+  /* Request Status Colors */
+  --status-submitted: #647477;
+  --status-assigned: #287C78;
+  --status-inprogress: #F2A541;
+  --status-resolved: #287C78;
+  --status-closed: #647477;
+  --status-breached: #DC4545;
 }
 
+/* =========================================
+   DARK THEME
+   ========================================= */
+
 .dark {
-  --background: oklch(0.145 0 0);
-  --foreground: oklch(0.985 0 0);
-  --card: oklch(0.205 0 0);
-  --card-foreground: oklch(0.985 0 0);
-  --popover: oklch(0.205 0 0);
-  --popover-foreground: oklch(0.985 0 0);
-  --primary: oklch(0.55 0.13 255);
-  --primary-foreground: oklch(0.98 0 0);
-  --secondary: oklch(0.269 0 0);
-  --secondary-foreground: oklch(0.985 0 0);
-  --muted: oklch(0.269 0 0);
-  --muted-foreground: oklch(0.708 0 0);
-  --accent: oklch(0.45 0.15 180);
-  --accent-foreground: oklch(0.98 0 0);
-  --destructive: oklch(0.704 0.191 22.216);
-  --border: oklch(1 0 0 / 10%);
-  --input: oklch(1 0 0 / 15%);
-  --ring: oklch(0.556 0 0);
-  --chart-1: oklch(0.87 0 0);
-  --chart-2: oklch(0.556 0 0);
-  --chart-3: oklch(0.439 0 0);
-  --chart-4: oklch(0.371 0 0);
-  --chart-5: oklch(0.269 0 0);
-  --sidebar: oklch(0.205 0 0);
-  --sidebar-foreground: oklch(0.985 0 0);
-  --sidebar-primary: oklch(0.488 0.243 264.376);
-  --sidebar-primary-foreground: oklch(0.985 0 0);
-  --sidebar-accent: oklch(0.269 0 0);
-  --sidebar-accent-foreground: oklch(0.985 0 0);
-  --sidebar-border: oklch(1 0 0 / 10%);
-  --sidebar-ring: oklch(0.556 0 0);
-  --status-submitted: oklch(0.5 0 0);
-  --status-assigned: oklch(0.6 0.15 280);
-  --status-inprogress: oklch(0.8 0.15 70);
-  --status-resolved: oklch(0.7 0.15 140);
-  --status-closed: oklch(0.3 0 0);
-  --status-breached: oklch(0.6 0.2 25);
+  /* Brand Colors */
+  --deep-teal: #173B46;
+  --safety-teal: #287C78;
+  --alert-orange: #F2A541;
+  --off-white: #F4F5F1;
+
+  /* Main Background */
+  --background: #102C34;
+  --foreground: #F4F5F1;
+
+  /* Cards */
+  --card: #173B46;
+  --card-foreground: #F4F5F1;
+
+  /* Popovers */
+  --popover: #173B46;
+  --popover-foreground: #F4F5F1;
+
+  /* Primary */
+  --primary: #287C78;
+  --primary-foreground: #FFFFFF;
+
+  /* Secondary */
+  --secondary: #244C53;
+  --secondary-foreground: #F4F5F1;
+
+  /* Muted */
+  --muted: #24434A;
+  --muted-foreground: #B5C3BF;
+
+  /* Accent */
+  --accent: #287C78;
+  --accent-foreground: #FFFFFF;
+
+  /* Feedback Colors */
+  --warning: #F2A541;
+  --destructive: #EF6464;
+
+  /* Borders and Inputs */
+  --border: #31535B;
+  --input: #31535B;
+  --ring: #287C78;
+
+  /* Charts */
+  --chart-1: #173B46;
+  --chart-2: #287C78;
+  --chart-3: #F2A541;
+  --chart-4: #A8B8B2;
+  --chart-5: #647477;
+
+  /* Sidebar */
+  --sidebar: #102C34;
+  --sidebar-foreground: #F4F5F1;
+  --sidebar-primary: #287C78;
+  --sidebar-primary-foreground: #FFFFFF;
+  --sidebar-accent: #244C53;
+  --sidebar-accent-foreground: #F4F5F1;
+  --sidebar-border: #31535B;
+  --sidebar-ring: #F2A541;
+
+  /* Request Status Colors */
+  --status-submitted: #A8B8B2;
+  --status-assigned: #287C78;
+  --status-inprogress: #F2A541;
+  --status-resolved: #287C78;
+  --status-closed: #647477;
+  --status-breached: #EF6464;
 }
+
+/* =========================================
+   BASE STYLES
+   ========================================= */
 
 @layer base {
   * {
     @apply border-border outline-ring/50;
   }
+
   body {
     @apply bg-background text-foreground;
   }
+
   html {
     @apply font-sans;
   }
 
+  /* Interactive Elements */
   button,
   [role="button"],
   select,
@@ -171,6 +289,7 @@
     cursor: pointer;
   }
 
+  /* Disabled Elements */
   button:disabled,
   [role="button"][aria-disabled="true"],
   input:disabled,

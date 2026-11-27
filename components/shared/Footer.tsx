@@ -15,7 +15,7 @@ export function Footer() {
             >
               <div className="h-12 w-12 p-1 bg-white rounded-xl flex items-center justify-center text-primary-foreground font-bold text-lg shadow-sm group-hover:scale-105 transition-transform">
                 <Image
-                  src={"/mango.png"}
+                  src={"/icon.png"}
                   width={"60"}
                   height={"60"}
                   alt="logo"
@@ -24,11 +24,7 @@ export function Footer() {
 
               <div className="flex flex-col">
                 <span className="font-bold montecarlo-regular text-3xl tracking-tight text-foreground group-hover:text-primary transition-colors">
-                  CityFix
-                </span>
-
-                <span className="text-[10px] uppercase font-semibold tracking-wider text-muted-foreground -mt-1">
-                  Civic Action
+                  HillWays
                 </span>
               </div>
             </Link>
@@ -116,7 +112,7 @@ export function Footer() {
                   href="/about"
                   className="hover:text-primary transition-colors cursor-pointer"
                 >
-                  About CityFix
+                  About Easy Go
                 </Link>
               </li>
               <li>
@@ -145,49 +141,12 @@ export function Footer() {
               </li>
             </ul>
           </div>
-
-          {/* Column 3: Contact & Emergency */}
-          <div className="space-y-3">
-            <h3 className="text-xs font-semibold uppercase tracking-wider text-foreground">
-              Contact & Emergency
-            </h3>
-            <ul className="space-y-2 text-sm">
-              <li>
-                <span className="block text-foreground font-medium">
-                  City Operations Desk
-                </span>
-                <span className="text-xs">City Hall, 100 Municipal Way</span>
-              </li>
-              <li>
-                <span className="block text-foreground font-medium">
-                  Citizen Support
-                </span>
-                <span className="text-xs">support@cityfix.local</span>
-              </li>
-              <li>
-                <span className="block text-foreground font-medium">
-                  Emergency Line
-                </span>
-                <span className="text-xs font-mono font-bold text-primary">
-                  311 / +1 (800) 555-CITY
-                </span>
-              </li>
-              <li className="pt-1">
-                <Link
-                  href="/contact"
-                  className="text-xs text-primary font-medium hover:underline cursor-pointer"
-                >
-                  Send an Inquiry &rarr;
-                </Link>
-              </li>
-            </ul>
-          </div>
         </div>
 
         {/* Bottom Bar */}
         <div className="mt-12 pt-8 border-t border-border flex flex-col sm:flex-row items-center justify-between gap-4 text-xs">
           <p>
-            &copy; {new Date().getFullYear()} CityFix Municipal Platform. Built
+            &copy; {new Date().getFullYear()} HillWays Municipal Platform. Built
             for civic accountability.
           </p>
           <div className="flex items-center gap-6">
@@ -196,12 +155,6 @@ export function Footer() {
               className="hover:text-primary transition-colors cursor-pointer"
             >
               Privacy & Data
-            </Link>
-            <Link
-              href="/transparency"
-              className="hover:text-primary transition-colors cursor-pointer"
-            >
-              SLA Policy
             </Link>
             <Link
               href="/contact"

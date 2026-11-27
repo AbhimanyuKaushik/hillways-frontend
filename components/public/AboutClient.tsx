@@ -22,16 +22,6 @@ export function AboutClient() {
       ),
     },
     {
-      num: 2,
-      title: "Enforced SLAs",
-      description: "Target turnaround windows are public commitments. Departments are held accountable to published SLA deadlines with supervisor escalation.",
-      icon: (
-        <svg className="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-          <circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/>
-        </svg>
-      ),
-    },
-    {
       num: 3,
       title: "Citizen First",
       description: "Designed for accessibility across any device. Mobile-first submission, clear email and dashboard notifications, and transparent tracking.",
@@ -125,7 +115,7 @@ export function AboutClient() {
 
         <FadeIn delay={0.2} duration={0.5}>
           <p className="text-muted-foreground text-base sm:text-lg leading-relaxed">
-            CityFix was built to bridge the gap between citizens reporting public infrastructure issues and municipal departments working to resolve them. We replace bureaucratic delays with real-time tracking, transparent SLAs, and photographic proof of resolution.
+            EasyGo was built to bridge the gap between citizens reporting public infrastructure issues and municipal departments working to resolve them. We replace bureaucratic delays with real-time tracking, transparent SLAs, and photographic proof of resolution.
           </p>
         </FadeIn>
       </div>
@@ -205,7 +195,7 @@ export function AboutClient() {
                 <span className="h-7 w-7 rounded-full bg-primary/20 flex items-center justify-center text-sm font-bold">
                   ✓
                 </span>
-                The CityFix Platform
+                The EasyGo Platform
               </div>
               <ul className="space-y-3.5 text-sm text-muted-foreground">
                 <li className="flex items-start gap-2.5">
@@ -218,46 +208,11 @@ export function AboutClient() {
                 </li>
                 <li className="flex items-start gap-2.5">
                   <span className="text-primary font-bold mt-0.5">&bull;</span>
-                  <span>Active SLA countdown timers with supervisor escalation upon breach.</span>
-                </li>
-                <li className="flex items-start gap-2.5">
-                  <span className="text-primary font-bold mt-0.5">&bull;</span>
                   <span>Verified photographic proof on completion and citizen satisfaction rating.</span>
                 </li>
               </ul>
             </div>
           </FadeIn>
-        </div>
-      </div>
-
-      {/* 4. Evolution Timeline */}
-      <div className="space-y-8">
-        <FadeIn className="text-center space-y-2 max-w-xl mx-auto">
-          <h2 className="text-2xl sm:text-3xl font-bold tracking-tight text-foreground">
-            Our Journey & Milestones
-          </h2>
-          <p className="text-xs sm:text-sm text-muted-foreground">
-            How CityFix grew from a neighborhood initiative to a full municipal platform.
-          </p>
-        </FadeIn>
-
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-          {milestones.map((m, idx) => (
-            <HoverLiftCard key={idx} className="h-full">
-              <div className="p-6 rounded-2xl border bg-card space-y-3 h-full shadow-xs flex flex-col justify-between">
-                <div className="space-y-2">
-                  <div className="flex items-center justify-between">
-                    <span className="text-2xl font-black font-mono text-primary">{m.year}</span>
-                    <span className="px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-primary/10 text-primary uppercase">
-                      {m.badge}
-                    </span>
-                  </div>
-                  <h3 className="font-bold text-base text-foreground">{m.title}</h3>
-                  <p className="text-xs text-muted-foreground leading-relaxed">{m.desc}</p>
-                </div>
-              </div>
-            </HoverLiftCard>
-          ))}
         </div>
       </div>
 
@@ -272,7 +227,7 @@ export function AboutClient() {
           </p>
         </FadeIn>
 
-        <StaggerContainer className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+        <StaggerContainer className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
           {principles.map((p) => (
             <StaggerItem key={p.num}>
               <HoverLiftCard className="h-full">
@@ -299,7 +254,7 @@ export function AboutClient() {
       </div>
 
       {/* 6. Leadership & Engineering Team */}
-      <div className="space-y-8">
+      {/* <div className="space-y-8">
         <FadeIn className="text-center space-y-2 max-w-xl mx-auto">
           <h2 className="text-2xl sm:text-3xl font-bold tracking-tight text-foreground">
             Engineering & Civic Leadership
@@ -334,7 +289,7 @@ export function AboutClient() {
             </HoverLiftCard>
           ))}
         </div>
-      </div>
+      </div> */}
 
       {/* 7. Bottom CTA Card */}
       <FadeIn>

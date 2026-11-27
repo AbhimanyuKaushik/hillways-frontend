@@ -90,14 +90,14 @@ export default function LoginPage() {
         <CardHeader className="space-y-1 text-center pt-8 sm:pt-6">
           <div className="logo flex justify-center items-center gap-2">
             <div className="h-14 w-14 p-1 bg-white rounded-xl flex items-center justify-center text-primary-foreground font-bold text-lg shadow-sm group-hover:scale-105 transition-transform">
-              <Image src={"/mango.png"} width={"60"} height={"60"} alt="logo" />
+              <Image src={"/icon.png"} width={"60"} height={"60"} alt="logo" />
             </div>
 
             <CardTitle className="text-4xl font-bold tracking-tight montecarlo-regular">
-              CityFix
+              HillWays
             </CardTitle>
           </div>
-          
+
           <CardDescription>
             Enter your email and password to log in
           </CardDescription>

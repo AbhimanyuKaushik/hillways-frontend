@@ -5,26 +5,18 @@ import {
   LiveMunicipalPulse,
   CinematicMunicipalShowcase,
   HowItWorksSection,
-  InteractiveProblemSimulator,
-  BeforeAfterShowcase,
-  SmartCityGridSection,
   HomeServicesGrid,
-  DepartmentEfficiencyLeaderboard,
   EnvironmentalImpactSection,
   CitizenTestimonialsSection,
-  CivicPartnershipsSection,
-  MobileAppExperienceSection,
-  HomeFaqSection,
-  HomeCtaBanner,
 } from "@/components/public/home";
 import { serverFetch } from "@/lib/api/server";
 
 export const metadata: Metadata = {
-  title: "CityFix - Modern Municipal Issue Reporting & Civic Action Platform",
+  title: "HillWays- Modern Municipal Issue Reporting & Civic Action Platform",
   description:
-    "Report municipal problems, track real-time department progress with guaranteed SLA timers, and improve your neighborhood with CityFix.",
+    "Report municipal problems, track real-time department progress with guaranteed SLA timers, and improve your neighborhood with HillWays.",
   openGraph: {
-    title: "CityFix - Modern Municipal Civic Action Platform",
+    title: "HillWays - Modern Municipal Civic Action Platform",
     description:
       "Empowering citizens and municipal departments to fix civic issues with SLA accountability.",
     type: "website",
@@ -54,17 +46,9 @@ export default async function HomePage() {
       <LiveMunicipalPulse />
       <CinematicMunicipalShowcase />
       <HowItWorksSection />
-      <InteractiveProblemSimulator />
-      <BeforeAfterShowcase />
-      <SmartCityGridSection />
       <HomeServicesGrid />
-      <DepartmentEfficiencyLeaderboard />
       <EnvironmentalImpactSection />
       <CitizenTestimonialsSection />
-      <CivicPartnershipsSection />
-      <MobileAppExperienceSection />
-      <HomeFaqSection />
-      <HomeCtaBanner />
     </div>
   );
 }

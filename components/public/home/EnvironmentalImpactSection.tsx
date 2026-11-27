@@ -105,7 +105,7 @@ export function EnvironmentalImpactSection() {
                     come.
                   </h4>
                   <p className="text-xs text-zinc-300">
-                    CityFix collaborates with municipal environmental agencies
+                    HillWays collaborates with municipal environmental agencies
                     to turn citizen reports into sustainable ecological
                     preservation.
                   </p>

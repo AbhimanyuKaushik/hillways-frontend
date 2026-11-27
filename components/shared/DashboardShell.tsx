@@ -1,6 +1,12 @@
 "use client";
 
-import { ReactNode, useState, useEffect, useSyncExternalStore, memo } from "react";
+import {
+  ReactNode,
+  useState,
+  useEffect,
+  useSyncExternalStore,
+  memo,
+} from "react";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { useAuthState, useAuthActions } from "@/lib/auth/AuthContext";
@@ -225,14 +231,14 @@ export function DashboardShell({ children, navItems }: DashboardShellProps) {
           <div className="flex flex-col items-center gap-3 pb-3 border-b border-border">
             <Link
               href="/"
-              title="CityFix Home"
+              title="HillWays Home"
               className="h-10 w-10 p-1 bg-white dark:bg-card border border-border/60 rounded-xl flex items-center justify-center shadow-xs hover:scale-105 transition-transform cursor-pointer"
             >
               <Image
-                src="/mango.png"
+                src="/icon.png"
                 width={36}
                 height={36}
-                alt="CityFix logo"
+                alt="HillWays logo"
                 className="h-full w-full object-contain"
               />
             </Link>
@@ -255,16 +261,16 @@ export function DashboardShell({ children, navItems }: DashboardShellProps) {
             >
               <div className="h-10 w-10 p-1 bg-white dark:bg-card border border-border/60 rounded-xl flex items-center justify-center shadow-xs group-hover:scale-105 transition-transform shrink-0">
                 <Image
-                  src="/mango.png"
+                  src="/icon.png"
                   width={36}
                   height={36}
-                  alt="CityFix logo"
+                  alt="HillWays logo"
                   className="h-full w-full object-contain"
                 />
               </div>
               <div className="flex flex-col min-w-0">
                 <span className="font-bold montecarlo-regular text-3xl tracking-tight text-foreground leading-none">
-                  CityFix
+                  HillWays
                 </span>
                 <span className="text-[10px] font-semibold tracking-wider uppercase text-muted-foreground mt-0.5 truncate">
                   {getRoleBadge(user?.role)}
@@ -286,7 +292,11 @@ export function DashboardShell({ children, navItems }: DashboardShellProps) {
         )}
 
         {/* Sidebar Nav Items */}
-        <SidebarNav navItems={navItems} pathname={pathname} isCollapsed={isCollapsed} />
+        <SidebarNav
+          navItems={navItems}
+          pathname={pathname}
+          isCollapsed={isCollapsed}
+        />
       </aside>
 
       {/* ========================================================================= */}

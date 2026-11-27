@@ -179,7 +179,7 @@ export function CinematicMunicipalShowcase() {
             <FadeIn delay={0.2} duration={0.5}>
               <p className="text-base sm:text-lg text-muted-foreground leading-relaxed">
                 From metropolitan transit corridors to rapid pothole patching and
-                flood defense, see how CityFix orchestrates field engineering
+                flood defense, see how HillWays orchestrates field engineering
                 crews and guarantees transparent SLA response times across all
                 urban sectors.
               </p>
@@ -207,7 +207,7 @@ export function CinematicMunicipalShowcase() {
                     className="w-full h-full object-cover cursor-pointer"
                   >
                     <source
-                      src="/videos/cityfix-autoplay-video.mp4"
+                      src="/videos/HillWays-autoplay-video.mp4"
                       type="video/mp4"
                     />
                   </video>

@@ -98,38 +98,6 @@ export function ContactClient() {
         </FadeIn>
       </div>
 
-      {/* 2. Urgent Emergency Callout Strip */}
-      <div className="p-4 sm:p-5 rounded-2xl bg-destructive/10 border border-destructive/25 flex flex-col sm:flex-row items-center justify-between gap-4">
-        <div className="flex items-center gap-3">
-          <div className="h-10 w-10 rounded-xl bg-destructive/20 text-destructive flex items-center justify-center font-bold text-lg shrink-0">
-            🚨
-          </div>
-          <div className="space-y-0.5 text-center sm:text-left">
-            <h4 className="font-bold text-sm text-foreground">
-              Critical Urban Safety Hazards?
-            </h4>
-            <p className="text-xs text-muted-foreground">
-              For sinkholes, collapsed roadways, ruptured gas mains, or fallen
-              high-voltage power cables, call immediate dispatch:
-            </p>
-          </div>
-        </div>
-        <div className="flex items-center gap-2">
-          <a
-            href="tel:311"
-            className="px-4 py-2 rounded-xl bg-destructive text-destructive-foreground font-mono font-bold text-xs shadow-xs hover:bg-destructive/90 transition-colors"
-          >
-            Direct 311 Line
-          </a>
-          <a
-            href="tel:911"
-            className="px-4 py-2 rounded-xl bg-slate-900 text-white dark:bg-white dark:text-black font-mono font-bold text-xs shadow-xs hover:opacity-90 transition-opacity"
-          >
-            Emergency 911
-          </a>
-        </div>
-      </div>
-
       {/* 3. Main Grid: Form + Quick Contact Information */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
         {/* Form Column */}
@@ -166,7 +134,7 @@ export function ContactClient() {
                       </span>
                     </div>
                     <span className="font-mono text-lg font-bold text-foreground block">
-                      311 / +1 (800) 555-CITY
+                      +91 1800-XXX-CITY
                     </span>
                     <p className="text-xs text-muted-foreground">
                       Available Mon–Fri, 8:00 AM – 5:00 PM EST
@@ -180,24 +148,10 @@ export function ContactClient() {
                       Email Operations Desk
                     </span>
                     <span className="font-semibold text-foreground block">
-                      support@cityfix.local
+                      support@HillWays.local
                     </span>
                     <p className="text-xs text-muted-foreground">
                       Typical response time: under 4 business hours
-                    </p>
-                  </div>
-                </HoverLiftCard>
-
-                <HoverLiftCard>
-                  <div className="p-4 rounded-xl bg-muted/30 border space-y-1 hover:border-primary/40 transition-colors">
-                    <span className="text-[11px] uppercase font-bold text-primary tracking-wider block">
-                      Central City Operations
-                    </span>
-                    <span className="font-semibold text-foreground block">
-                      City Hall, 100 Municipal Way
-                    </span>
-                    <p className="text-xs text-muted-foreground">
-                      Civic Center Zone 1 • Walk-in desk open 9am-4pm
                     </p>
                   </div>
                 </HoverLiftCard>
@@ -279,7 +233,7 @@ export function ContactClient() {
             Frequently Asked Questions
           </h2>
           <p className="text-sm text-muted-foreground">
-            Quick answers to common questions about CityFix and municipal
+            Quick answers to common questions about HillWays and municipal
             resolution workflows.
           </p>
         </FadeIn>

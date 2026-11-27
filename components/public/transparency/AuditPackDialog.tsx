@@ -15,7 +15,7 @@ export function AuditPackDialog() {
             PUBLIC CITIZEN AUDIT LOG
           </span>
           <h3 className="font-bold text-xl text-foreground">
-            Download CityFix Public Audit Digest
+            Download HillWays Public Audit Digest
           </h3>
           <p className="text-xs text-muted-foreground max-w-lg">
             Contains anonymized complaint records, turnaround timestamps,

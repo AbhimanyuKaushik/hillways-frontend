@@ -2,11 +2,11 @@ import { Metadata } from "next";
 import { ContactClient } from "@/components/public/ContactClient";
 
 export const metadata: Metadata = {
-  title: "Contact & Citizen Helpline - CityFix",
+  title: "Contact & Citizen Helpline - HillWays",
   description:
-    "Reach CityFix municipal support, access emergency city hotlines, and send inquiries to departmental operations.",
+    "Reach HillWays municipal support, access emergency city hotlines, and send inquiries to departmental operations.",
   openGraph: {
-    title: "CityFix Contact & Citizen Helpline",
+    title: "HillWays Contact & Citizen Helpline",
     description: "Get in touch with municipal teams and city operations desk.",
   },
 };

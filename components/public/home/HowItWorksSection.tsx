@@ -74,7 +74,7 @@ export function HowItWorksSection() {
             Simple & Transparent
           </h2>
           <p className="text-3xl sm:text-4xl font-bold tracking-tight text-foreground">
-            How CityFix resolves municipal complaints
+            How HillWays resolves municipal complaints
           </p>
           <p className="text-muted-foreground text-sm sm:text-base">
             A modern, digitized workflow replacing bureaucratic paperwork with

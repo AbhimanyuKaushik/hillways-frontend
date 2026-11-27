@@ -55,7 +55,6 @@ export default function CategoriesPage() {
   const [description, setDescription] = useState("");
   const [departmentId, setDepartmentId] = useState("");
   const [slaHours, setSlaHours] = useState("");
-  const [basePrice, setBasePrice] = useState("");
 
   const { data: categories, isLoading } = useQuery({
     queryKey: ["categories", statusFilter],
@@ -110,7 +109,6 @@ export default function CategoriesPage() {
     setDescription("");
     setDepartmentId("");
     setSlaHours("");
-    setBasePrice("");
   };
 
   const openEdit = (category: Category) => {
@@ -119,7 +117,6 @@ export default function CategoriesPage() {
     setDescription(category.description || "");
     setDepartmentId(category.departmentId || "");
     setSlaHours(category.slaHours ? category.slaHours.toString() : "");
-    setBasePrice(category.basePrice || "");
     setIsDialogOpen(true);
   };
 
@@ -138,7 +135,6 @@ export default function CategoriesPage() {
 
     if (departmentId) payload.departmentId = departmentId;
     if (slaHours) payload.slaHours = parseInt(slaHours);
-    if (basePrice) payload.basePrice = parseFloat(basePrice);
 
     saveMutation.mutate(payload);
   };
@@ -148,7 +144,7 @@ export default function CategoriesPage() {
       <div className="flex justify-between items-start">
         <PageHeader
           title="Categories"
-          description="Manage complaint categories, SLA timings, and base prices."
+          description="Manage complaint categories, SLA timings."
         />
         <Button
           onClick={() => {
@@ -192,7 +188,6 @@ export default function CategoriesPage() {
               <TableHead>Name</TableHead>
               <TableHead>Department</TableHead>
               <TableHead>SLA (Hours)</TableHead>
-              <TableHead>Base Price</TableHead>
               <TableHead>Status</TableHead>
               <TableHead className="w-25 text-right">Actions</TableHead>
             </TableRow>
@@ -200,14 +195,14 @@ export default function CategoriesPage() {
           <TableBody>
             {isLoading ? (
               <TableRow>
-                <TableCell colSpan={6} className="text-center py-8">
+                <TableCell colSpan={5} className="text-center py-8">
                   <Loader2 className="h-6 w-6 animate-spin mx-auto text-muted-foreground" />
                 </TableCell>
               </TableRow>
             ) : !categories || categories.length === 0 ? (
               <TableRow>
                 <TableCell
-                  colSpan={6}
+                  colSpan={5}
                   className="text-center py-8 text-muted-foreground"
                 >
                   No categories found in {statusFilter} view.
@@ -241,11 +236,6 @@ export default function CategoriesPage() {
                         : "—"}
                     </TableCell>
                     <TableCell>{cat.slaHours || "—"}</TableCell>
-                    <TableCell>
-                      {cat.basePrice
-                        ? `$${parseFloat(cat.basePrice).toFixed(2)}`
-                        : "—"}
-                    </TableCell>
                     <TableCell>{isDeleted ? "Inactive" : "Active"}</TableCell>
                     <TableCell className="text-right">
                       <div className="flex justify-end gap-2">
@@ -342,7 +332,7 @@ export default function CategoriesPage() {
                       : undefined}
                   </SelectValue>
                 </SelectTrigger>
-                <SelectContent>
+                <SelectContent className="z-100">
                   {departments?.map((dept: Department) => (
                     <SelectItem key={dept.id} value={dept.id}>
                       {dept.name.replace(/_DELETED_\d+$/, "")}
@@ -361,26 +351,14 @@ export default function CategoriesPage() {
               />
             </div>
 
-            <div className="grid grid-cols-2 gap-4">
-              <div className="space-y-2">
-                <Label>SLA (Hours)</Label>
-                <Input
-                  type="number"
-                  placeholder="48"
-                  value={slaHours}
-                  onChange={(e) => setSlaHours(e.target.value)}
-                />
-              </div>
-              <div className="space-y-2">
-                <Label>Base Price ($)</Label>
-                <Input
-                  type="number"
-                  step="0.01"
-                  placeholder="0.00"
-                  value={basePrice}
-                  onChange={(e) => setBasePrice(e.target.value)}
-                />
-              </div>
+            <div className="space-y-2">
+              <Label>SLA (Hours)</Label>
+              <Input
+                type="number"
+                placeholder="48"
+                value={slaHours}
+                onChange={(e) => setSlaHours(e.target.value)}
+              />
             </div>
           </div>
 

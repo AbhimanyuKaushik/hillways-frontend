@@ -14,17 +14,16 @@ const monteCarlo = localFont({
 });
 
 export const metadata: Metadata = {
-  title: "CityFix - City Complaint & Service Platform",
+  title: "HillWays - City Complaint & Service Platform",
   description: "Report municipal problems, track status, and get things fixed.",
   icons: {
     icon: [
-      { url: "/mango.png", type: "image/png" },
       { url: "/icon.png", type: "image/png" },
     ],
     apple: [
-      { url: "/mango.png", type: "image/png" },
+      { url: "/icon.png", type: "image/png" },
     ],
-    shortcut: "/mango.png",
+    shortcut: "/icon.png",
   },
 };
 
@@ -34,7 +33,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className="h-full" suppressHydrationWarning>
+    <html lang="en" className="h-full" suppressHydrationWarning> 
       <body className={`${inter.className} ${monteCarlo.variable} min-h-full flex flex-col antialiased`} suppressHydrationWarning>
         <Providers>
           <WebVitals />

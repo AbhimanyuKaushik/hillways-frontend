@@ -5,11 +5,11 @@ import { FadeIn, FloatingBadge } from "@/components/public/MotionWrappers";
 import { serverFetch } from "@/lib/api/server";
 
 export const metadata: Metadata = {
-  title: "Municipal Services & Categories - CityFix",
+  title: "Municipal Services & Categories - HillWays",
   description:
-    "Browse all civic services, response times, SLA targets, and service fees managed by CityFix municipal departments.",
+    "Browse all civic services, response times, SLA targets, and service fees managed by HillWays municipal departments.",
   openGraph: {
-    title: "City Services Directory - CityFix",
+    title: "City Services Directory - HillWays",
     description:
       "Browse municipal departments and problem categories with guaranteed SLA turnaround times.",
   },
@@ -76,36 +76,6 @@ export default async function ServicesPage() {
 
       {/* Catalog Component */}
       <ServicesCatalog departments={departments} categories={categories} />
-
-      {/* SLA Policy Note */}
-      <FadeIn delay={0.2}>
-        <div className="rounded-2xl border bg-card/60 backdrop-blur-xs p-6 md:p-8 space-y-4 shadow-xs">
-          <h3 className="text-lg font-bold text-foreground flex items-center gap-2">
-            <svg
-              className="h-5 w-5 text-primary"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth="2"
-            >
-              <circle cx="12" cy="12" r="10" />
-              <path d="M12 16v-4M12 8h.01" />
-            </svg>
-            How Service Level Agreements (SLAs) Work
-          </h3>
-          <p className="text-sm text-muted-foreground leading-relaxed">
-            Each category has an established target resolution window (e.g., 24
-            hours for roadside drainage, 48–50 hours for potholes). When a
-            citizen files a complaint, the SLA clock begins immediately upon
-            department assignment. If an issue is not resolved within the target
-            timeframe, it is automatically marked as{" "}
-            <strong className="text-destructive font-semibold">
-              SLA Breached
-            </strong>{" "}
-            and escalated directly to departmental supervisors.
-          </p>
-        </div>
-      </FadeIn>
     </div>
   );
 }
