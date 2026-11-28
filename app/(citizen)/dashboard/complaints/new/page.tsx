@@ -161,7 +161,7 @@ const LocationStep = memo(function LocationStep() {
                   updateField("longitude", pos.coords.longitude);
                   toast.success("Location found");
                 },
-                () => toast.error("Could not get location")
+                () => toast.error("Could not get location"),
               );
             }
           }}
@@ -309,7 +309,7 @@ export default function NewComplaintWizard() {
   const [step, setStep] = useState(0);
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [uploadProgress, setUploadProgress] = useState<Record<string, number>>(
-    {}
+    {},
   );
   const router = useRouter();
 
@@ -345,7 +345,7 @@ export default function NewComplaintWizard() {
     try {
       const state = useComplaintWizard.getState();
       const selectedCategory = categories?.find(
-        (c) => c.id === state.categoryId
+        (c) => c.id === state.categoryId,
       );
       if (!selectedCategory) throw new Error("Invalid category");
 
@@ -364,8 +364,11 @@ export default function NewComplaintWizard() {
       // 2. Upload Images Sequentially
       for (let i = 0; i < state.images.length; i++) {
         const file = state.images[i];
-        await uploadAttachment(complaint.id, file, "BEFORE", (progress) => {
-          setUploadProgress((prev) => ({ ...prev, [file.name]: progress }));
+        await uploadAttachment(complaint.id, file, "SUBMISSION", (progress) => {
+          setUploadProgress((prev) => ({
+            ...prev,
+            [file.name]: progress,
+          }));
         });
       }
 
@@ -378,7 +381,7 @@ export default function NewComplaintWizard() {
         parseFloat(selectedCategory.basePrice) > 0
       ) {
         toast.info(
-          "Payment required for this service. Redirecting to complaint details."
+          "Payment required for this service. Redirecting to complaint details.",
         );
       }
       router.push(`/dashboard/complaints/${complaint.id}`);
@@ -458,7 +461,9 @@ export default function NewComplaintWizard() {
               disabled={isSubmitting}
               className="cursor-pointer"
             >
-              {isSubmitting && <Loader2 className="mr-2 h-4 w-4 animate-spin" />}
+              {isSubmitting && (
+                <Loader2 className="mr-2 h-4 w-4 animate-spin" />
+              )}
               Submit Complaint
             </Button>
           )}

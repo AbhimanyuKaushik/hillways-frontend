@@ -101,6 +101,7 @@ export default function ComplaintDetail() {
                           fill
                           sizes="(min-width: 768px) 25vw, 50vw"
                           className="object-cover hover:scale-105 transition-transform duration-300"
+                          unoptimized
                         />
                       </div>
                     ))}

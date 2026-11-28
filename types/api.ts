@@ -18,17 +18,19 @@ export interface Paginated<T> {
   meta: PageMeta;
 }
 
-export type Role = 'CITIZEN' | 'STAFF' | 'ADMIN' | 'SUPER_ADMIN';
+export type Role = "CITIZEN" | "STAFF" | "ADMIN" | "SUPER_ADMIN";
 
 export type ComplaintStatus =
   | 'SUBMITTED'
   | 'ASSIGNED'
   | 'IN_PROGRESS'
   | 'RESOLVED'
-  | 'CLOSED';
+  | 'CLOSED'
+  | 'REOPENED'
+  | 'REJECTED';
 
-export type PaymentStatus = 'PENDING' | 'SUCCEEDED' | 'FAILED' | 'REFUNDED';
-export type PaymentPurpose = 'PRIORITY_FEE' | 'SERVICE_CHARGE';
+export type PaymentStatus = "PENDING" | "SUCCEEDED" | "FAILED" | "REFUNDED";
+export type PaymentPurpose = "PRIORITY_FEE" | "SERVICE_CHARGE";
 
 export interface User {
   id: string;
@@ -100,12 +102,7 @@ export interface Complaint {
     id: string;
     name: string;
   };
-  attachments?: {
-    id: string;
-    url: string;
-    fileType: string;
-    stage: string;
-  }[];
+  attachments?: Attachment[];
   payments?: Payment[];
 }
 
@@ -151,4 +148,15 @@ export interface AuditLog {
     name: string;
     email: string;
   };
+}
+
+export interface Attachment {
+  id: string;
+  complaintId: string;
+  uploadedById: string;
+  url: string;
+  publicId: string;
+  fileType: "IMAGE" | "DOCUMENT";
+  stage: "SUBMISSION" | "RESOLUTION";
+  createdAt: string;
 }

@@ -1,6 +1,8 @@
-import { ApiResponse, Complaint, Paginated } from "@/types/api";
+import { ApiResponse, Complaint, Paginated,Attachment } from "@/types/api";
 
-export async function fetchComplaints(searchParams: URLSearchParams): Promise<Paginated<Complaint>> {
+export async function fetchComplaints(
+  searchParams: URLSearchParams,
+): Promise<Paginated<Complaint>> {
   const res = await fetch(`/api/proxy/complaints?${searchParams.toString()}`);
   if (!res.ok) {
     const error = await res.json().catch(() => ({}));
@@ -23,7 +25,11 @@ export async function fetchComplaintById(id: string): Promise<Complaint> {
   return data.data;
 }
 
-export async function updateComplaintStatus(id: string, status: string, note?: string): Promise<Complaint> {
+export async function updateComplaintStatus(
+  id: string,
+  status: string,
+  note?: string,
+): Promise<Complaint> {
   const res = await fetch(`/api/proxy/complaints/${id}/status`, {
     method: "PATCH",
     headers: { "Content-Type": "application/json" },
@@ -51,32 +57,42 @@ export async function createComplaint(payload: any): Promise<Complaint> {
   return data.data;
 }
 
-export async function uploadAttachment(complaintId: string, file: File, stage: string, onProgress?: (progress: number) => void): Promise<any> {
+export type AttachmentStage = "SUBMISSION" | "RESOLUTION";
+
+export async function uploadAttachment(
+  complaintId: string,
+  file: File,
+  stage: AttachmentStage,
+  onProgress?: (progress: number) => void,
+): Promise<Attachment> {
   return new Promise((resolve, reject) => {
     const formData = new FormData();
+
     formData.append("file", file);
     formData.append("stage", stage);
     formData.append("fileType", "IMAGE");
 
     const xhr = new XMLHttpRequest();
+
     xhr.open("POST", `/api/proxy/complaints/${complaintId}/attachments`, true);
 
     xhr.upload.onprogress = (event) => {
       if (event.lengthComputable && onProgress) {
-        const percentComplete = Math.round((event.loaded / event.total) * 100);
-        onProgress(percentComplete);
+        onProgress(Math.round((event.loaded / event.total) * 100));
       }
     };
 
     xhr.onload = () => {
-      if (xhr.status >= 200 && xhr.status < 300) {
-        resolve(JSON.parse(xhr.responseText).data);
-      } else {
-        try {
-          reject(new Error(JSON.parse(xhr.responseText).message || "Upload failed"));
-        } catch (e) {
-          reject(new Error("Upload failed"));
+      try {
+        const response = JSON.parse(xhr.responseText);
+
+        if (xhr.status >= 200 && xhr.status < 300) {
+          resolve(response.data);
+        } else {
+          reject(new Error(response.message || "Upload failed"));
         }
+      } catch {
+        reject(new Error("Invalid upload response"));
       }
     };
 
@@ -88,7 +104,11 @@ export async function uploadAttachment(complaintId: string, file: File, stage: s
   });
 }
 
-export async function submitFeedback(complaintId: string, rating: number, comment: string): Promise<any> {
+export async function submitFeedback(
+  complaintId: string,
+  rating: number,
+  comment: string,
+): Promise<any> {
   const res = await fetch(`/api/proxy/complaints/${complaintId}/feedback`, {
     method: "POST",
     headers: { "Content-Type": "application/json" },
@@ -98,7 +118,7 @@ export async function submitFeedback(complaintId: string, rating: number, commen
     const error = await res.json().catch(() => ({}));
     throw new Error(error.message || "Failed to submit feedback");
   }
-  
+
   return res.json();
 }
 
@@ -115,7 +135,7 @@ export async function reopenComplaint(id: string): Promise<Complaint> {
 }
 
 export async function fetchCitizenStats() {
-  const res = await fetch('/api/proxy/complaints/stats/citizen');
+  const res = await fetch("/api/proxy/complaints/stats/citizen");
   if (!res.ok) {
     const error = await res.json().catch(() => ({}));
     throw new Error(error.message || "Failed to fetch citizen stats");
@@ -125,7 +145,7 @@ export async function fetchCitizenStats() {
 }
 
 export async function fetchStaffStats() {
-  const res = await fetch('/api/proxy/complaints/stats/staff');
+  const res = await fetch("/api/proxy/complaints/stats/staff");
   if (!res.ok) {
     const error = await res.json().catch(() => ({}));
     throw new Error(error.message || "Failed to fetch staff stats");

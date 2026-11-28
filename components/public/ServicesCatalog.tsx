@@ -13,7 +13,6 @@ import {
   CardDescription,
   CardFooter,
 } from "@/components/ui/card";
-import { Input } from "@/components/ui/input";
 import { Badge } from "@/components/ui/badge";
 import { buttonVariants } from "@/components/ui/button";
 import { motion, AnimatePresence } from "framer-motion";
@@ -270,17 +269,6 @@ export function ServicesCatalog({
                             "General municipal maintenance and service request category."}
                         </CardDescription>
                       </CardHeader>
-
-                      <CardContent className="pt-2">
-                        <div className="flex items-center justify-between text-xs py-2.5 px-3 rounded-xl bg-muted/40 border border-border/50">
-                          <span className="text-muted-foreground font-medium">
-                            Service Fee
-                          </span>
-                          <span className="font-bold text-foreground">
-                            {isPaid ? `$${cat.basePrice}` : "Free / Standard"}
-                          </span>
-                        </div>
-                      </CardContent>
 
                       <CardFooter className="pt-2 border-t">
                         <Link

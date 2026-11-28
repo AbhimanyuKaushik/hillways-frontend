@@ -231,64 +231,6 @@ export function CinematicMunicipalShowcase() {
                       </motion.div>
                     </div>
                   )}
-
-                  <div className="absolute bottom-0 left-0 right-0 p-3 sm:p-6 space-y-3 pointer-events-auto">
-                    <div className="bg-black/60 backdrop-blur-md border border-white/15 rounded-2xl p-3 sm:p-4 text-white flex flex-col md:flex-row items-start md:items-center justify-between gap-3 shadow-xl">
-                      <div className="flex items-center gap-3">
-                        <div
-                          className={`h-10 w-10 rounded-xl bg-gradient-to-br ${currentChapter.gradient} flex items-center justify-center shadow-lg shrink-0 text-white`}
-                        >
-                          <CurrentIcon className="h-5 w-5" />
-                        </div>
-                        <div>
-                          <div className="flex items-center gap-2">
-                            <span className="text-[10px] font-mono uppercase tracking-wider px-2 py-0.5 rounded bg-white/15 text-white font-bold">
-                              {currentChapter.category}
-                            </span>
-                            <span className="text-xs text-white/70 font-mono">
-                              {currentChapter.sector}
-                            </span>
-                          </div>
-                          <h3 className="text-sm sm:text-base font-bold text-white tracking-tight line-clamp-1">
-                            {currentChapter.title}
-                          </h3>
-                        </div>
-                      </div>
-
-                      <div className="flex items-center gap-4 sm:gap-6 w-full md:w-auto justify-between md:justify-end border-t md:border-t-0 border-white/10 pt-2 md:pt-0">
-                        <div className="text-left md:text-right">
-                          <span className="text-base sm:text-lg font-mono font-black text-emerald-400 block leading-tight">
-                            {currentChapter.stat}
-                          </span>
-                          <span className="text-[10px] text-white/60 font-medium block">
-                            {currentChapter.statLabel}
-                          </span>
-                        </div>
-
-                        <div className="h-8 w-px bg-white/15 hidden sm:block" />
-
-                        <div className="text-left md:text-right">
-                          <span className="text-base sm:text-lg font-mono font-black text-blue-400 block leading-tight">
-                            28 Teams
-                          </span>
-                          <span className="text-[10px] text-white/60 font-medium block">
-                            Active Field Dispatch
-                          </span>
-                        </div>
-
-                        <div className="h-8 w-px bg-white/15 hidden sm:block" />
-
-                        <div className="text-left md:text-right">
-                          <span className="text-base sm:text-lg font-mono font-black text-purple-400 block leading-tight">
-                            100%
-                          </span>
-                          <span className="text-[10px] text-white/60 font-medium block">
-                            Verified Proof Log
-                          </span>
-                        </div>
-                      </div>
-                    </div>
-                  </div>
                 </div>
               </div>
             </FadeIn>

@@ -177,7 +177,7 @@ export default function LoginPage() {
               {demoLoading === "CITIZEN" && (
                 <Loader2 className="mr-2 h-4 w-4 animate-spin" />
               )}
-              Demo Citizen
+              Demo Staff
             </Button>
             <Button
               variant="outline"
@@ -188,7 +188,7 @@ export default function LoginPage() {
               {demoLoading === "STAFF" && (
                 <Loader2 className="mr-2 h-4 w-4 animate-spin" />
               )}
-              Demo Staff
+              Demo Citizen
             </Button>
             <Button
               variant="outline"
